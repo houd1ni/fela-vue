@@ -1,5 +1,12 @@
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  lmdb: true
+  msgpackr-extract: true
 overrides:
   js-yaml: ^3.15.2
   glob: ^14.0.6
-  rollup: 4.59.0
-  '@rollup/plugin-commonjs': 29.0.0
+  tar: ^8.0.2
+  minimatch: ^11.0.8
+  "@tootallnate/once": ^2.0.1
+  uuid: ^11.1.1
