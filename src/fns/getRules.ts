@@ -16,7 +16,7 @@ const pickStyles = (
   names: string,
   modifiers: {[name: string]: ModifierCondition},
   context: AnyObject
-): [string, AnyObject][] => compose(
+): [string, AnyObject][] => (compose(
   qmap((name: string) => [
     name,
     pickStyle(style, name) || pickStyle(getDefStyle(), name) || emptyObject
@@ -41,7 +41,7 @@ const pickStyles = (
   qmap(split(classModRE)),
   qfilter((s) => s!==empty_str),
   split(/[,\s\t]+/g)
-)(names)
+) as (names: string) => [string, AnyObject][])(names)
 
 const addClassName = qassoc('className')
 const addName = (name?: string) => compose(
@@ -65,7 +65,7 @@ export const getRules = (
       const an = addName(name)
       return [(props: AnyObject) => an(propsOrRule(props, context))]
     case types.o:
-      return [addName(name)(propsOrRule)]
+      return [addName(name)(propsOrRule) as TRule]
     case types.s:
       const rules = []
       let combined_name = name || ''

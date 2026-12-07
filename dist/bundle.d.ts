@@ -3,8 +3,8 @@
 import { TEnhancer, TPlugin } from 'fela';
 import { AnyFunc } from 'pepka';
 
-export declare const css: (strings: (string[] | TemplateStringsArray), ...values: any[]) => any;
-export declare const __specialcss: (strings: (string[] | TemplateStringsArray), ...values: any[]) => any;
+export declare const css: (strings: (string[] | TemplateStringsArray), ...values: any[]) => import("pepka").AnyObject;
+export declare const __specialcss: (strings: (string[] | TemplateStringsArray), ...values: any[]) => import("pepka").AnyObject;
 export interface AnyObject {
 	[key: string]: any;
 }
