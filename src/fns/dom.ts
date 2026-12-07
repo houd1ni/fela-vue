@@ -1,7 +1,7 @@
-import { AnyObject, fromPairs, type } from "pepka"
-import { RenderClasses } from "../types"
+import { AnyObject, fromPairs, type } from 'pepka'
+import { RenderClasses } from '../types'
 import { Renderer } from '../Renderer'
-import { isBrowser } from "../utils"
+import { isBrowser } from '../utils'
 
 // TODO: make it reactive by caching classes added by it.
 export const setClasses = function(

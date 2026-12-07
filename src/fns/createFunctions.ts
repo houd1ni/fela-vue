@@ -33,7 +33,7 @@ const findEntries = curry((
 const injectExpressions = (line: string) => {
   const accum: string[] = []
   let lastI = 0
-  for(let [from, to] of findEntries(['[', ']'], line)) {
+  for(const [from, to] of findEntries(['[', ']'], line)) {
     accum.push(
       line.slice(lastI, from),
       `\${${line

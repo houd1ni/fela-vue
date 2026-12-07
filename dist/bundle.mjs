@@ -271,7 +271,7 @@ const findEntries = curry(([start, end], str) => {
 const injectExpressions = (line) => {
     const accum = [];
     let lastI = 0;
-    for (let [from, to] of findEntries(['[', ']'], line)) {
+    for (const [from, to] of findEntries(['[', ']'], line)) {
         accum.push(line.slice(lastI, from), `\${${line
             .slice(from + 1, to)
             .replace(/(\W|^)\$([a-zA-Z_]+)\b/g, '$1$$ps.$2')
