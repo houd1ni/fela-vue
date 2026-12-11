@@ -42,6 +42,7 @@
   "scripts": {
     "lint": "eslint src",
     "test": "npm run gentypes && npm run prod:es && ava",
+    "test:coverage": "cross-env SOURCEMAP=1 npm run prod:es && c8 ava",
     "test:lazy": "ava",
     "gentypes": "dts-bundle-generator -o dist/bundle.d.ts src/main.ts",
     "dev": "cross-env NODE_ENV=development BUILD=es rollup -c",
@@ -58,6 +59,17 @@
     "timeout": "2m",
     "nodeArguments": [
       "--experimental-specifier-resolution=node"
+    ]
+  },
+  "c8": {
+    "exclude-after-remap": true,
+    "exclude": [
+      "**/node_modules/**",
+      "test/**"
+    ],
+    "reporter": [
+      "text",
+      "lcov"
     ]
   },
   "dependencies": {
@@ -78,6 +90,7 @@
     "@rollup/plugin-replace": "^6.0.3",
     "@types/node": "^26.6.11",
     "ava": "^8.6.0",
+    "c8": "^12.0.0",
     "cross-env": "^10.1.0",
     "dts-bundle-generator": "^10.0.0",
     "eslint": "^10.16.0",

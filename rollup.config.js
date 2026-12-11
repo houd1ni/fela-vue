@@ -9,7 +9,8 @@ export default {
   output: {
     file: process.env.BUILD == 'cjs' ? 'dist/bundle.cjs' : 'dist/bundle.mjs',
     format: process.env.BUILD == 'cjs' ? 'cjs' : 'es',
-    name: 'fela-vue'
+    name: 'fela-vue',
+    sourcemap: process.env.SOURCEMAP == '1'
   },
   external: process.env.NODE_ENV=='development' ? [] : [
     'fela',
@@ -28,7 +29,7 @@ export default {
       tsconfig: "./tsconfig.json",
       tsconfigOverride: {
         compilerOptions: {
-          sourceMap: false,
+          sourceMap: process.env.SOURCEMAP == '1',
           inlineSourceMap: process.env.NODE_ENV=='development',
           module: 'esnext'
         }
